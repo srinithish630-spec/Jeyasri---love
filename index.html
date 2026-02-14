@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Jeyasri ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    text-align:center;
+    color:white;
+    overflow-x:hidden;
+    overflow-y:auto;
+    background: linear-gradient(-45deg,#ff758c,#ff7eb3,#ff4d6d,#ff758c);
+    background-size:400% 400%;
+    animation: gradientMove 35s ease infinite;
+}
+
+@keyframes gradientMove {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.page{
+    display:none;
+    margin-top:12vh;
+    padding:25px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(3px);
+    border-radius:20px;
+    width:88%;
+    margin-left:auto;
+    margin-right:auto;
+    box-shadow:0 0 20px rgba(255,255,255,0.2);
+    animation: fadeIn 0.6s ease;
+}
+
+.active{ display:block; }
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:42px;
+    text-shadow:0 0 10px white;
+}
+
+button{
+    padding:12px 25px;
+    font-size:16px;
+    margin:12px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.next{ background:white; color:#ff4d6d; }
+.yes{ background:#00ff88; color:black; }
+.no{ background:red; color:white; position:absolute; }
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.heart{
+    font-size:60px;
+    animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+.floating{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation: floatUp 6s linear forwards;
+    opacity:0.8;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-110vh);}
+}
+
+.sparkle{
+    position:absolute;
+    font-size:16px;
+    animation: sparkleAnim 3s linear forwards;
+}
+
+@keyframes sparkleAnim{
+    0%{opacity:0;}
+    50%{opacity:1;}
+    100%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Hidden Background Music -->
+<audio id="bgMusic" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<div class="heart">💖</div>
+<h1>Hey My Beautiful Jeyasri 💕✨</h1>
+<h2>This world has millions of people 🌍</h2>
+<h2>But my heart chose only YOU 💘</h2>
+<p>You are my happiness 🌸</p>
+<p>My peace 🕊️</p>
+<p>My favorite notification 📱💖</p>
+<button class="next" onclick="playMusic(); nextPage(2)">Open My Heart 💌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h2>Reasons Why I Love You 🌹💞</h2>
+<p>💖 Your smile fixes my worst days.</p>
+<p>😍 Your eyes shine brighter than stars ✨</p>
+<p>💕 You make ordinary moments magical.</p>
+<p>🥺 When you're sad, I feel it too.</p>
+<p>👑 To me, you are my queen.</p>
+<p>💫 You are my safe place.</p>
+<button class="next" onclick="nextPage(3)">There’s More 💕</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h2>Our Journey ✨💑</h2>
+<p>From strangers 🌍</p>
+<p>To friends 🤝</p>
+<p>To something I never want to lose 💖</p>
+<p>You are the light to my darkness 🌙✨</p>
+<p>The calm to my storm 🌧️</p>
+<p>The reason behind my random smiles 😊💕</p>
+<button class="next" onclick="nextPage(4)">One Last Question 💍</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<div class="heart">💖</div>
+<h1>Will You Be My Valentine Forever? 💍💞</h1>
+<p>You are my today 📅</p>
+<p>My tomorrow 🌅</p>
+<p>And every tomorrow after that 💫</p>
+<button class="yes" onclick="yesClicked()">YES 😍💘</button>
+<button class="no" id="noBtn">NO 😢💔</button>
+</div>
+
+<script>
+
+function playMusic(){
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.5;
+    music.play();
+}
+
+function nextPage(page){
+document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+document.getElementById("page"+page).classList.add('active');
+window.scrollTo(0,0);
+}
+
+function yesClicked(){
+document.body.innerHTML = `
+<div style="margin-top:20vh;">
+<h1 style="font-size:50px;">I LOVE YOU JEYASRI 💕💖💞</h1>
+<h2>You are my forever and always 😘✨</h2>
+<div style="font-size:70px;">💖💖💖</div>
+</div>
+`;
+startConfetti();
+}
+
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("click",function(){
+const x=Math.random()*(window.innerWidth-100);
+const y=Math.random()*(window.innerHeight-50);
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+});
+
+function startConfetti(){
+for(let i=0;i<25;i++){
+let conf=document.createElement("div");
+conf.innerHTML="💖";
+conf.style.position="absolute";
+conf.style.left=Math.random()*window.innerWidth+"px";
+conf.style.top="-20px";
+conf.style.fontSize="18px";
+conf.style.animation="fall 4s linear forwards";
+document.body.appendChild(conf);
+}
+}
+
+const style=document.createElement('style');
+style.innerHTML=`@keyframes fall{to{transform:translateY(100vh); opacity:0;}}`;
+document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
